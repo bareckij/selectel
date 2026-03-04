@@ -1,0 +1,42 @@
+<main class="page">
+  <a class="back-link" routerLink="/">← Назад</a>
+
+  <header class="header">
+    <p>Раздел: {{ activeSection.title }}</p>
+    <div class="summary">
+      <p>Выбрано пунктов: {{ selectedCount }}</p>
+      <p>Общее значение: {{ selectedTotalValue }}</p>
+    </div>
+  </header>
+
+  <section class="layout">
+    <aside class="sections">
+      @for (section of sections; track section.id) {
+        <button
+          type="button"
+          class="section-button"
+          [class.active]="section.id === activeSectionId"
+          (click)="setActiveSection(section.id)"
+        >
+          {{ section.title }}
+        </button>
+      }
+    </aside>
+
+    <div class="menu">
+      @for (item of activeSection.items; track item.id) {
+        <label class="menu-item">
+          <input
+            type="checkbox"
+            [checked]="item.selected"
+            (change)="onSelect(item.id, $any($event.target).checked)"
+          />
+          <span>
+            <strong>{{ item.label }}</strong>
+            <small>Value: {{ item.value }}</small>
+          </span>
+        </label>
+      }
+    </div>
+  </section>
+</main>
